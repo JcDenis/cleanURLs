@@ -32,6 +32,10 @@ Required Dotclear and PHP versions: see `_define.php`.
 * Chars to replace are split with `mb_str_split()`: `str_split()` cuts multibyte chars (« ’) into bytes and breaks other UTF-8 chars.
 * Dotclear `Text::tidyURL()` already turns the straight apostrophe into a space; typographic ones (’ ‘) are handled by the plugin.
 * Lower case is never applied on update: it would change the address of old posts and break links. Only the maintenance task does it, after a warning.
+* `coreBeforePostCreate` runs inside a write lock of the post table: on MySQL no other table can be read there.
+  Read settings only if `$blog->settings()->exists(My::id())` (already loaded), never query the database.
+* Cleaned URLs are cut to `URL_MAX` (240) characters by `cutUrl()`, at a dash or slash when possible: room is left for the number
+  `getPostURL()` adds to a taken URL (column `post_url` is 255). Pages are posts too (type `page`): they are cleaned the same way.
 * Maintenance task: `execute()` must set `$this->code` itself, the maintenance page reads the step from the task.
   Step 1 only counts and warns; steps 2+ convert by batches (offset = code - 1), keeping URLs unique with `getPostURL()`.
 
