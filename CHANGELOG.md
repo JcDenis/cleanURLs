@@ -1,3 +1,9 @@
+cleanURLs 1.10.1 - 2026.12.06
+===========================================================
+* [fix] Do not read settings from database while entries table is locked (MySQL error 1100)
+* [fix] Cut too long URLs to 240 characters, between words, with room for duplicate numbering
+* [docs] User guide: pages are cleaned too, long URLs
+
 cleanURLs 1.10 - 2026.12.05
 ===========================================================
 * [fix] Replace typographic apostrophes and quotes, keep multibyte chars valid
