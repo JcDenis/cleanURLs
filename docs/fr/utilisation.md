@@ -1,6 +1,6 @@
 # Clean URLs : guide d'utilisation
 
-Ce guide explique ce que fait le plugin _Clean URLs_ sur les adresses de vos billets.
+Ce guide explique ce que fait le plugin _Clean URLs_ sur les adresses de vos billets et de vos pages.
 
 Ce plugin n'a pas de page d'administration et n'ajoute rien sur le blog. Il agit tout seul. Un seul réglage, facultatif, permet de mettre les adresses en minuscules.
 
@@ -44,6 +44,8 @@ Si vous laissez le champ vide, Dotclear fabrique déjà une adresse propre à pa
 Les espaces sont aussi remplacés par un tiret.
 
 Ensuite, les tirets en double sont réduits à un seul, et les tirets au début, à la fin et autour des `/` sont retirés.
+
+Enfin, une adresse trop longue est raccourcie à 240 caractères, coupée entre deux mots quand c'est possible. La place qui reste sert au numéro que Dotclear ajoute si l'adresse est déjà prise (`mon-billet2`) : l'adresse complète ne dépasse jamais la limite de Dotclear (255 caractères).
 
 ## Exemples
 
@@ -96,4 +98,5 @@ La tâche demande les droits d'administrateur du blog. Si toutes les adresses so
 * Une adresse composée seulement de signes de la liste (par exemple `.,;`) serait vide : l'adresse est alors fabriquée à partir du titre, comme si le champ était vide.
 * Les lettres d'autres alphabets (japonais, cyrillique…) ne sont pas converties. Elles restent dans l'adresse.
 * Les majuscules restent des majuscules, sauf si vous activez le réglage des [minuscules](#mettre-les-adresses-en-minuscules).
-* Le plugin ne touche pas aux adresses des catégories ni des pages.
+* Les pages (plugin _Pages_) sont traitées comme les billets : leur adresse est nettoyée de la même façon.
+* Le plugin ne touche pas aux adresses des catégories.
