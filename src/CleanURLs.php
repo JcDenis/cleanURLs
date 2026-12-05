@@ -23,7 +23,7 @@ class CleanURLs
      *
      * @var     string  CONVERT_FROM_CHARS
      */
-    public const CONVERT_FROM_CHARS = ',!.?;:@$«»°*';
+    public const CONVERT_FROM_CHARS = ',!.?;:@$«»°*\'’‘‛ʼ"“”„';
 
     /**
      * Chars to convert to.
@@ -58,6 +58,9 @@ class CleanURLs
     /**
      * Convert specials chars to a another char.
      *
+     * Chars are split as UTF-8 characters, not bytes,
+     * so multibyte chars (« ’ …) do not break other chars sharing their first byte.
+     *
      * @param   null|string     $str    The string
      *
      * @return  null|string     The converted string
@@ -65,7 +68,7 @@ class CleanURLs
     public static function charsToChar(?string $str): ?string
     {
         return is_null($str) || strlen(self::$convert_to_char) != 1 ? $str :
-            str_replace(str_split(self::$convert_from_chars), self::$convert_to_char, $str);
+            str_replace(mb_str_split(self::$convert_from_chars, 1, 'UTF-8'), self::$convert_to_char, $str);
     }
 
     /**
