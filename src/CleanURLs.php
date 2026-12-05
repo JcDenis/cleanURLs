@@ -72,6 +72,14 @@ class CleanURLs
     }
 
     /**
+     * Check if new entries URLs must be lower case on this blog.
+     */
+    public static function useLowercase(): bool
+    {
+        return My::settings()->getBool('lowercase', false);
+    }
+
+    /**
      * Check if a string is UTF-8
      *
      * @author  WordPress
@@ -294,10 +302,12 @@ class CleanURLs
     /**
      * Clean post URLs from diacritics and punctuation.
      *
-     * @param   BlogInterface   $blog   The blog instance
-     * @param   Cursor          $cur    The post Cursor
+     * @param   BlogInterface   $blog       The blog instance
+     * @param   Cursor          $cur        The post Cursor
+     * @param   int             $post_id    The post ID (0 to read it from the cursor)
+     * @param   bool            $lowercase  Also convert the URL to lower case
      * */
-    public static function cleanPost(BlogInterface $blog, Cursor $cur, int $post_id = 0): void
+    public static function cleanPost(BlogInterface $blog, Cursor $cur, int $post_id = 0, bool $lowercase = false): void
     {
         if (!is_string($url = $cur->getField('post_url')) || $url === '') {
             return;
@@ -305,6 +315,9 @@ class CleanURLs
 
         // Spaces to dashes first, as Dotclear does on post creation
         $url = (string) self::cleanStr(Text::tidyURL($url));
+        if ($lowercase) {
+            $url = mb_strtolower($url, 'UTF-8');
+        }
 
         // Cleaned URL must stay unique and not empty
         $post_dt    = $cur->getField('post_dt');
@@ -313,6 +326,9 @@ class CleanURLs
         if (is_string($post_dt) && is_string($post_title) && $post_id > 0) {
             if ($url === '') {
                 $url = (string) self::cleanStr($blog->getPostURL('', $post_dt, $post_title, $post_id));
+                if ($lowercase) {
+                    $url = mb_strtolower($url, 'UTF-8');
+                }
             }
             $url = $blog->getPostURL($url, $post_dt, $post_title, $post_id);
         } elseif ($url !== '') {
@@ -326,5 +342,27 @@ class CleanURLs
         if ($url !== '') {
             $cur->setField('post_url', $url);
         }
+    }
+
+    /**
+     * Clean URL of a new post, in lower case if the blog setting asks for it.
+     *
+     * @param   BlogInterface   $blog   The blog instance
+     * @param   Cursor          $cur    The post Cursor
+     */
+    public static function createPost(BlogInterface $blog, Cursor $cur): void
+    {
+        self::cleanPost($blog, $cur, 0, self::useLowercase());
+    }
+
+    /**
+     * Clean URL of an updated post (case is kept).
+     *
+     * @param   BlogInterface   $blog   The blog instance
+     * @param   Cursor          $cur    The post Cursor
+     */
+    public static function updatePost(BlogInterface $blog, Cursor $cur): void
+    {
+        self::cleanPost($blog, $cur);
     }
 }

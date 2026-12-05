@@ -1,0 +1,48 @@
+# Language: Français
+# Module: cleanURLs
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Project-Id-Version: cleanURLs\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Removes diacritics and punctuation from URLs"
+msgstr "Retire les accents et la ponctuation des URL"
+
+msgid "Convert URLs of new entries to lower case"
+msgstr "Convertir en minuscules les URL des nouveaux billets"
+
+msgid "Existing entries are not changed. To convert their URLs, use the maintenance task \"Convert all entries URLs to lower case\"."
+msgstr "Les billets existants ne sont pas modifiés. Pour convertir leurs URL, utilisez la tâche de maintenance « Convertir en minuscules les URL de tous les billets »."
+
+msgid "Lower case URLs"
+msgstr "URL en minuscules"
+
+msgid "Convert all entries URLs to lower case"
+msgstr "Convertir en minuscules les URL de tous les billets"
+
+msgid "Entries URLs converted to lower case."
+msgstr "URL des billets converties en minuscules."
+
+msgid "Failed to convert entries URLs."
+msgstr "Échec de la conversion des URL des billets."
+
+msgid "Convert URLs of all entries of this blog to lower case. Old addresses will no longer work."
+msgstr "Convertit en minuscules les URL de tous les billets de ce blog. Les anciennes adresses ne fonctionneront plus."
+
+msgid "Yes, convert URLs"
+msgstr "Oui, convertir les URL"
+
+msgid "URLs to convert to lower case: %1$d of %2$d entries."
+msgstr "URL à convertir en minuscules : %1$d sur %2$d billets."
+
+msgid "Links to the old addresses, from other sites, search engines or your own entries, will no longer work. This cannot be undone. Do you want to continue?"
+msgstr "Les liens vers les anciennes adresses, depuis d'autres sites, les moteurs de recherche ou vos propres billets, ne fonctionneront plus. Cette opération est irréversible. Voulez-vous continuer ?"
+
+msgid "Entries %1$d to %2$d of %3$d processed."
+msgstr "Billets %1$d à %2$d sur %3$d traités."
+
+msgid "All entries URLs are already in lower case."
+msgstr "Les URL de tous les billets sont déjà en minuscules."

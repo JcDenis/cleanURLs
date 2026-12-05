@@ -31,8 +31,8 @@ class Prepend
         }
 
         App::behavior()->addBehaviors([
-            'coreBeforePostCreate' => CleanURLs::cleanPost(...),
-            'coreBeforePostUpdate' => CleanURLs::cleanPost(...),
+            'coreBeforePostCreate' => CleanURLs::createPost(...),
+            'coreBeforePostUpdate' => CleanURLs::updatePost(...),
         ]);
 
         return true;
