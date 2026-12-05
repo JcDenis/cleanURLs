@@ -1,3 +1,10 @@
+cleanURLs 1.10 - 2026.12.05
+===========================================================
+* [fix] Replace typographic apostrophes and quotes, keep multibyte chars valid
+* [new] Blog setting to convert URLs of new entries to lower case, and maintenance task for all entries
+* [docs] User guide: lower case URLs and apostrophes
+* [refactor] Apply Rector suggestions
+
 cleanURLs 1.9 - 2026.11.15
 ===========================================================
 * [fix] Clean URLs on update too, reduce dashes, keep URLs unique and not empty
