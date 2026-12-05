@@ -12,6 +12,8 @@ The rules below take precedence for this module.
 It removes diacritics and punctuation from URLs.
 
 No admin page. Nothing on the public side.
+One blog setting `cleanURLs.lowercase` (blog settings, plugins block): lower case URLs for new posts only.
+One maintenance task (`cleanURLsLowercase`) converts URLs of all posts of the current blog to lower case, after a warning step.
 
 Required Dotclear and PHP versions: see `_define.php`.
 
@@ -20,12 +22,20 @@ Required Dotclear and PHP versions: see `_define.php`.
 * `src/CleanURLs.php`: main class.
 * `src/My.php`: module helpers (`My::id()`, settings, permissions).
 * `src/Prepend.php`: loaded on every request: autoload, URL handlers, permission types.
-* Behaviors used: `coreBeforePostCreate`, `coreBeforePostUpdate`.
+* `src/Backend.php`, `src/BackendBehaviors.php`: blog setting form and save, maintenance task registration.
+* `src/Task/LowercaseUrls.php`: maintenance task.
+* Behaviors used: `coreBeforePostCreate` (`createPost`, lower case if set), `coreBeforePostUpdate` (`updatePost`, case kept),
+  `adminBlogPreferencesFormV2`, `adminBeforeBlogSettingsUpdate`, `dcMaintenanceInit`.
 
 ## Pitfalls
 
-* None recorded yet: add here the traps met while working on the module.
+* Chars to replace are split with `mb_str_split()`: `str_split()` cuts multibyte chars (« ’) into bytes and breaks other UTF-8 chars.
+* Dotclear `Text::tidyURL()` already turns the straight apostrophe into a space; typographic ones (’ ‘) are handled by the plugin.
+* Lower case is never applied on update: it would change the address of old posts and break links. Only the maintenance task does it, after a warning.
+* Maintenance task: `execute()` must set `$this->code` itself, the maintenance page reads the step from the task.
+  Step 1 only counts and warns; steps 2+ convert by batches (offset = code - 1), keeping URLs unique with `getPostURL()`.
 
 ## Testing
 
 * CI browses the common admin and public pages; extra pages can be listed in `.github/dotclear-test.txt`.
+* Test locally with `dotclear-local.php cleanurls --id=cleanURLs` (the clone directory may be lower case).
