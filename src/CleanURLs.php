@@ -69,10 +69,17 @@ class CleanURLs
 
     /**
      * Check if new entries URLs must be lower case on this blog.
+     *
+     * Dotclear loads all saved settings of the blog at once. If the plugin has none for this blog,
+     * do not ask the database: this runs inside the table lock of entry creation,
+     * where MySQL refuses to read the settings table (error 1100).
+     *
+     * @param   BlogInterface   $blog   The blog instance
      */
-    public static function useLowercase(): bool
+    public static function useLowercase(BlogInterface $blog): bool
     {
-        return My::settings()->getBool('lowercase', false);
+        return $blog->settings()->exists(My::id())
+            && $blog->settings()->get(My::id())->getBool('lowercase', false);
     }
 
     /**
@@ -340,7 +347,7 @@ class CleanURLs
      */
     public static function createPost(BlogInterface $blog, Cursor $cur): void
     {
-        self::cleanPost($blog, $cur, 0, self::useLowercase());
+        self::cleanPost($blog, $cur, 0, self::useLowercase($blog));
     }
 
     /**
