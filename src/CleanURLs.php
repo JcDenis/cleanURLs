@@ -33,6 +33,16 @@ class CleanURLs
     public const CONVERT_TO_CHAR = '-';
 
     /**
+     * Longest cleaned URL, in characters.
+     *
+     * Dotclear post_url column holds 255 characters: room is left for the number
+     * Dotclear adds to a URL already taken (mon-billet2, mon-billet3…).
+     *
+     * @var     int     URL_MAX
+     */
+    public const URL_MAX = 240;
+
+    /**
      * List of special chars to convert.
      */
     public static string $convert_from_chars = self::CONVERT_FROM_CHARS;
@@ -295,6 +305,36 @@ class CleanURLs
     }
 
     /**
+     * Cut a URL to URL_MAX characters.
+     *
+     * The URL is cut at a slash or a dash when one is found in the second half,
+     * so a word is not cut in two, and the end is trimmed of slashes and dashes.
+     * Room is kept for the number Dotclear adds to a URL already taken.
+     *
+     * @param   string  $url    The URL
+     *
+     * @return  string  The URL, at most URL_MAX characters long
+     */
+    public static function cutUrl(string $url): string
+    {
+        if (mb_strlen($url, 'UTF-8') <= self::URL_MAX) {
+            return $url;
+        }
+
+        $next = mb_substr($url, self::URL_MAX, 1, 'UTF-8');
+        $cut  = mb_substr($url, 0, self::URL_MAX, 'UTF-8');
+        if (!in_array($next, ['/', self::$convert_to_char], true)) {
+            // Cut between two words when possible
+            $pos = max((int) mb_strrpos($cut, '/', 0, 'UTF-8'), (int) mb_strrpos($cut, self::$convert_to_char, 0, 'UTF-8'));
+            if ($pos > intdiv(self::URL_MAX, 2)) {
+                $cut = mb_substr($cut, 0, $pos, 'UTF-8');
+            }
+        }
+
+        return rtrim($cut, '/' . self::$convert_to_char);
+    }
+
+    /**
      * Clean post URLs from diacritics and punctuation.
      *
      * @param   BlogInterface   $blog       The blog instance
@@ -313,6 +353,7 @@ class CleanURLs
         if ($lowercase) {
             $url = mb_strtolower($url, 'UTF-8');
         }
+        $url = self::cutUrl($url);
 
         // Cleaned URL must stay unique and not empty
         $post_dt    = $cur->getField('post_dt');
@@ -324,6 +365,7 @@ class CleanURLs
                 if ($lowercase) {
                     $url = mb_strtolower($url, 'UTF-8');
                 }
+                $url = self::cutUrl($url);
             }
             $url = $blog->getPostURL($url, $post_dt, $post_title, $post_id);
         } elseif ($url !== '') {
