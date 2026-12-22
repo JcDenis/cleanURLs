@@ -12,7 +12,8 @@ The rules below take precedence for this module.
 It removes diacritics and punctuation from URLs.
 
 No admin page. Nothing on the public side.
-One blog setting `cleanURLs.lowercase` (blog settings, plugins block): lower case URLs for new posts only.
+Blog settings (plugins block): `lowercase` (lower case URLs for new posts only), `core_accents` (`Text::removeDiacritics()`
+instead of the plugin table), `chars` (chars replaced by a dash, empty for `CONVERT_FROM_CHARS`).
 One maintenance task (`cleanURLsLowercase`) converts URLs of all posts of the current blog to lower case, after a warning step.
 
 Required Dotclear and PHP versions: see `_define.php`.
@@ -31,6 +32,7 @@ Required Dotclear and PHP versions: see `_define.php`.
 
 * Chars to replace are split with `mb_str_split()`: `str_split()` cuts multibyte chars (« ’) into bytes and breaks other UTF-8 chars.
 * Dotclear `Text::tidyURL()` already turns the straight apostrophe into a space; typographic ones (’ ‘) are handled by the plugin.
+* `sanitizeChars()` keeps modifier letters (`\p{Lm}`): the default list has `ʼ`, which looks like an apostrophe. The default list is saved as an empty setting.
 * Lower case is never applied on update: it would change the address of old posts and break links. Only the maintenance task does it, after a warning.
 * `coreBeforePostCreate` runs inside a write lock of the post table: on MySQL no other table can be read there.
   Read settings only if `$blog->settings()->exists(My::id())` (already loaded), never query the database.
