@@ -1,3 +1,8 @@
+cleanURLs 1.11 - 2026.12.22
+===========================================================
+* [new] Blog settings to choose the table of accents and the characters replaced by a dash (#5)
+* [docs] User guide: new settings
+
 cleanURLs 1.10.1 - 2026.12.06
 ===========================================================
 * [fix] Do not read settings from database while entries table is locked (MySQL error 1100)
