@@ -21,3 +21,7 @@ L10n::$locales['URLs to convert to lower case: %1$d of %2$d entries.'] = 'URL à
 L10n::$locales['Links to the old addresses, from other sites, search engines or your own entries, will no longer work. This cannot be undone. Do you want to continue?'] = 'Les liens vers les anciennes adresses, depuis d\'autres sites, les moteurs de recherche ou vos propres billets, ne fonctionneront plus. Cette opération est irréversible. Voulez-vous continuer ?';
 L10n::$locales['Entries %1$d to %2$d of %3$d processed.'] = 'Billets %1$d à %2$d sur %3$d traités.';
 L10n::$locales['All entries URLs are already in lower case.'] = 'Les URL de tous les billets sont déjà en minuscules.';
+L10n::$locales['Remove accents with the Dotclear table, more complete'] = 'Retirer les accents avec la table de Dotclear, plus complète';
+L10n::$locales['It knows more letters, and converts "ß" to "ss" instead of "s".'] = 'Elle connaît plus de lettres, et convertit « ß » en « ss » au lieu de « s ».';
+L10n::$locales['Characters replaced by a dash:'] = 'Caractères remplacés par un tiret :';
+L10n::$locales['Leave empty to restore the default list. Letters, digits, spaces and slashes are ignored.'] = 'Laissez vide pour retrouver la liste par défaut. Les lettres, les chiffres, les espaces et les barres obliques sont ignorés.';

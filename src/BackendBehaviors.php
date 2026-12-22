@@ -7,10 +7,12 @@ namespace Dotclear\Plugin\cleanURLs;
 use Dotclear\App;
 use Dotclear\Helper\Html\Form\Checkbox;
 use Dotclear\Helper\Html\Form\Fieldset;
+use Dotclear\Helper\Html\Form\Input;
 use Dotclear\Helper\Html\Form\Label;
 use Dotclear\Helper\Html\Form\Legend;
 use Dotclear\Helper\Html\Form\Note;
 use Dotclear\Helper\Html\Form\Para;
+use Dotclear\Helper\Html\Html;
 use Dotclear\Interface\Core\BlogSettingsInterface;
 use Dotclear\Plugin\maintenance\Maintenance;
 
@@ -30,6 +32,8 @@ class BackendBehaviors
      */
     public static function adminBlogPreferencesForm(BlogSettingsInterface $settings): string
     {
+        $chars = $settings->get(My::id())->getStr('chars', false);
+
         echo (new Fieldset(My::id() . '_params'))
             ->legend(new Legend(My::name()))
             ->fields([
@@ -42,6 +46,27 @@ class BackendBehaviors
                 (new Note())
                     ->class('form-note')
                     ->text(__('Existing entries are not changed. To convert their URLs, use the maintenance task "Convert all entries URLs to lower case".')),
+                (new Para())
+                    ->items([
+                        (new Checkbox(My::id() . '_core_accents', $settings->get(My::id())->getBool('core_accents', false)))
+                            ->value(1)
+                            ->label((new Label(__('Remove accents with the Dotclear table, more complete'), Label::INSIDE_TEXT_AFTER))),
+                    ]),
+                (new Note())
+                    ->class('form-note')
+                    ->text(__('It knows more letters, and converts "ß" to "ss" instead of "s".')),
+                (new Para())
+                    ->items([
+                        (new Input(My::id() . '_chars'))
+                            ->size(50)
+                            ->maxlength(255)
+                            ->value(Html::escapeHTML($chars !== '' ? $chars : CleanURLs::CONVERT_FROM_CHARS))
+                            ->translate(false)
+                            ->label(new Label(__('Characters replaced by a dash:'), Label::OUTSIDE_LABEL_BEFORE)),
+                    ]),
+                (new Note())
+                    ->class('form-note')
+                    ->text(__('Leave empty to restore the default list. Letters, digits, spaces and slashes are ignored.')),
             ])
         ->render();
 
@@ -60,6 +85,21 @@ class BackendBehaviors
             !empty($_POST[My::id() . '_lowercase']),
             App::blogWorkspace()::NS_BOOL,
             'Convert URLs of new entries to lower case'
+        );
+        $settings->get(My::id())->put(
+            'core_accents',
+            !empty($_POST[My::id() . '_core_accents']),
+            App::blogWorkspace()::NS_BOOL,
+            'Remove accents with the Dotclear table'
+        );
+
+        // Default list is not saved, to follow its changes
+        $chars = isset($_POST[My::id() . '_chars']) && is_string($_POST[My::id() . '_chars']) ? CleanURLs::sanitizeChars($_POST[My::id() . '_chars']) : '';
+        $settings->get(My::id())->put(
+            'chars',
+            $chars === CleanURLs::CONVERT_FROM_CHARS ? '' : $chars,
+            App::blogWorkspace()::NS_STRING,
+            'Characters replaced by a dash'
         );
 
         return '';

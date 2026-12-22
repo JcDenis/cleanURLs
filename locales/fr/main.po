@@ -46,3 +46,15 @@ msgstr "Billets %1$d à %2$d sur %3$d traités."
 
 msgid "All entries URLs are already in lower case."
 msgstr "Les URL de tous les billets sont déjà en minuscules."
+
+msgid "Remove accents with the Dotclear table, more complete"
+msgstr "Retirer les accents avec la table de Dotclear, plus complète"
+
+msgid "It knows more letters, and converts \"ß\" to \"ss\" instead of \"s\"."
+msgstr "Elle connaît plus de lettres, et convertit « ß » en « ss » au lieu de « s »."
+
+msgid "Characters replaced by a dash:"
+msgstr "Caractères remplacés par un tiret :"
+
+msgid "Leave empty to restore the default list. Letters, digits, spaces and slashes are ignored."
+msgstr "Laissez vide pour retrouver la liste par défaut. Les lettres, les chiffres, les espaces et les barres obliques sont ignorés."

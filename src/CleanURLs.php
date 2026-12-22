@@ -68,13 +68,58 @@ class CleanURLs
      * so multibyte chars (« ’ …) do not break other chars sharing their first byte.
      *
      * @param   null|string     $str    The string
+     * @param   null|string     $chars  The chars to convert (null for default ones)
      *
      * @return  null|string     The converted string
      */
-    public static function charsToChar(?string $str): ?string
+    public static function charsToChar(?string $str, ?string $chars = null): ?string
     {
         return is_null($str) || strlen(self::$convert_to_char) !== 1 ? $str :
-            str_replace(mb_str_split(self::$convert_from_chars, 1, 'UTF-8'), self::$convert_to_char, $str);
+            str_replace(mb_str_split($chars ?? self::$convert_from_chars, 1, 'UTF-8'), self::$convert_to_char, $str);
+    }
+
+    /**
+     * Keep only usable chars of a list of chars to convert.
+     *
+     * Letters, digits, spaces, slashes and the replacement char itself make no sense there:
+     * they are removed, as duplicate chars. Modifier letters are kept, some look like apostrophes (ʼ).
+     *
+     * @param   string  $chars  The chars
+     *
+     * @return  string  The usable chars
+     */
+    public static function sanitizeChars(string $chars): string
+    {
+        $chars = (string) preg_replace('#[\p{Lu}\p{Ll}\p{Lt}\p{Lo}\p{M}\p{N}\p{Z}\p{C}/' . preg_quote(self::CONVERT_TO_CHAR, '#') . ']#u', '', $chars);
+
+        return implode('', array_unique(mb_str_split($chars, 1, 'UTF-8')));
+    }
+
+    /**
+     * Get chars to convert set on this blog, null for default ones.
+     *
+     * @see     self::useLowercase() about the way settings are read
+     *
+     * @param   BlogInterface   $blog   The blog instance
+     */
+    public static function getChars(BlogInterface $blog): ?string
+    {
+        $chars = $blog->settings()->exists(My::id()) ? $blog->settings()->get(My::id())->getStr('chars', false) : '';
+
+        return $chars === '' ? null : $chars;
+    }
+
+    /**
+     * Check if accents are removed by Dotclear rather than by the plugin on this blog.
+     *
+     * @see     self::useLowercase() about the way settings are read
+     *
+     * @param   BlogInterface   $blog   The blog instance
+     */
+    public static function useCoreAccents(BlogInterface $blog): bool
+    {
+        return $blog->settings()->exists(My::id())
+            && $blog->settings()->get(My::id())->getBool('core_accents', false);
     }
 
     /**
@@ -281,17 +326,19 @@ class CleanURLs
     /**
      * Clean string from diacritics and punctuation.
      *
-     * @param   null|string     $str    The string
+     * @param   null|string     $str            The string
+     * @param   null|string     $chars          The chars to convert (null for default ones)
+     * @param   bool            $core_accents   Use Dotclear table of diacritics
      *
      * @return  null|string     The cleaned string
      * */
-    public static function cleanStr(?string $str): ?string
+    public static function cleanStr(?string $str, ?string $chars = null, bool $core_accents = false): ?string
     {
         if (is_null($str)) {
             return null;
         }
 
-        $str = (string) self::charsToChar(self::removeAccents($str));
+        $str = (string) self::charsToChar($core_accents ? Text::removeDiacritics($str) : self::removeAccents($str), $chars);
 
         if (strlen(self::$convert_to_char) === 1) {
             $c = preg_quote(self::$convert_to_char, '#');
@@ -348,8 +395,11 @@ class CleanURLs
             return;
         }
 
+        $chars        = self::getChars($blog);
+        $core_accents = self::useCoreAccents($blog);
+
         // Spaces to dashes first, as Dotclear does on post creation
-        $url = (string) self::cleanStr(Text::tidyURL($url));
+        $url = (string) self::cleanStr(Text::tidyURL($url), $chars, $core_accents);
         if ($lowercase) {
             $url = mb_strtolower($url, 'UTF-8');
         }
@@ -361,7 +411,7 @@ class CleanURLs
         $post_id    = $post_id ?: (is_numeric($cur->getField('post_id')) ? (int) $cur->getField('post_id') : 0);
         if (is_string($post_dt) && is_string($post_title) && $post_id > 0) {
             if ($url === '') {
-                $url = (string) self::cleanStr($blog->getPostURL('', $post_dt, $post_title, $post_id));
+                $url = (string) self::cleanStr($blog->getPostURL('', $post_dt, $post_title, $post_id), $chars, $core_accents);
                 if ($lowercase) {
                     $url = mb_strtolower($url, 'UTF-8');
                 }

@@ -27,7 +27,10 @@ Dotclear plugins repository. (See Dotclear's documentation to know how do this)
 Then when a post is created or updated, its URL is cleaned automagically:
 accents are removed, punctuation is replaced by dashes.
 
-An option in blog settings converts URLs of new posts to lower case,
+Options in blog settings choose how accents are removed (table of the plugin or of Dotclear)
+and which characters are replaced by dashes.
+
+Another option converts URLs of new posts to lower case,
 and a maintenance task converts URLs of all existing posts of the blog to lower case
 (old addresses no longer work after that).
 
