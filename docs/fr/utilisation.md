@@ -2,7 +2,7 @@
 
 Ce guide explique ce que fait le plugin _Clean URLs_ sur les adresses de vos billets et de vos pages.
 
-Ce plugin n'a pas de page d'administration et n'ajoute rien sur le blog. Il agit tout seul. Un seul réglage, facultatif, permet de mettre les adresses en minuscules.
+Ce plugin n'a pas de page d'administration et n'ajoute rien sur le blog. Il agit tout seul. Trois réglages facultatifs permettent de mettre les adresses en minuscules, de choisir comment les accents sont retirés et quels signes sont remplacés.
 
 ## Sommaire
 
@@ -11,6 +11,7 @@ Ce plugin n'a pas de page d'administration et n'ajoute rien sur le blog. Il agit
 * [Ce qui est nettoyé](#ce-qui-est-nettoyé)
 * [Exemples](#exemples)
 * [Mettre les adresses en minuscules](#mettre-les-adresses-en-minuscules)
+* [Choisir ce qui est nettoyé](#choisir-ce-qui-est-nettoyé)
 * [Bon à savoir](#bon-à-savoir)
 
 ## À quoi sert le plugin
@@ -37,7 +38,7 @@ Si vous laissez le champ vide, Dotclear fabrique déjà une adresse propre à pa
 
 ## Ce qui est nettoyé
 
-* **Les lettres accentuées** deviennent leur lettre simple : `é`, `à`, `ç`, `ñ`, `å` donnent `e`, `a`, `c`, `n`, `a`. Les ligatures sont développées : `œ` donne `oe`, `æ` donne `ae`. Le `ß` donne `s`.
+* **Les lettres accentuées** deviennent leur lettre simple : `é`, `à`, `ç`, `ñ`, `å` donnent `e`, `a`, `c`, `n`, `a`. Les ligatures sont développées : `œ` donne `oe`, `æ` donne `ae`. Le `ß` donne `s` (ou `ss`, voir [Choisir ce qui est nettoyé](#choisir-ce-qui-est-nettoyé)).
 * **Ces signes** deviennent un tiret : `,` `!` `.` `?` `;` `:` `@` `$` `«` `»` `°` `*`.
 * **Les apostrophes et les guillemets**, droits ou typographiques, deviennent aussi un tiret : `'` `’` `‘` `"` `“` `”` `„`.
 
@@ -69,7 +70,7 @@ Par défaut, les majuscules restent des majuscules. Vous pouvez demander des adr
 3. Dans le bloc _Clean URLs_, cochez _Convertir en minuscules les URL des nouveaux billets_.
 4. Enregistrez.
 
-![Réglage des adresses en minuscules](img/reglage-minuscules.png)
+![Réglages de Clean URLs](img/reglage-minuscules.png)
 
 Ce réglage ne concerne que les billets créés ensuite. Les billets existants ne changent pas, même quand vous les modifiez : leur adresse garde ses majuscules.
 
@@ -90,6 +91,17 @@ Une tâche de maintenance convertit en une fois les adresses de tous les billets
 Les adresses restent uniques : si deux billets ne diffèrent que par les majuscules (`Mon-Billet` et `mon-billet`), le second reçoit un numéro (`mon-billet2`).
 
 La tâche demande les droits d'administrateur du blog. Si toutes les adresses sont déjà en minuscules, elle le dit et ne change rien.
+
+## Choisir ce qui est nettoyé
+
+Ces réglages sont dans _Paramètres du blog_ › _Paramètres des plugins pour ce blog_, bloc _Clean URLs_. Chaque blog a les siens.
+
+* **Retirer les accents avec la table de Dotclear, plus complète** : la table de Dotclear connaît plus de lettres que celle du plugin, et le `ß` donne `ss` au lieu de `s`. Décoché par défaut.
+* **Caractères remplacés par un tiret** : la liste des signes, que vous pouvez modifier. Ajoutez par exemple `—`, `–`, `(` ou `)`. Videz le champ pour retrouver la liste par défaut.
+
+Dans la liste, les lettres, les chiffres, les espaces, les tirets et les `/` sont ignorés. Il est inutile d'y ajouter `&`, `#`, `=`, `+`, `<`, `>` ou `%` : Dotclear les retire toujours des adresses.
+
+Ces réglages s'appliquent aux nouveaux billets, et aux billets existants quand vous les modifiez. **Attention :** si vous ajoutez un signe présent dans l'adresse d'un ancien billet, cette adresse change à la prochaine modification du billet, et les liens vers l'ancienne ne fonctionnent plus.
 
 ## Bon à savoir
 
