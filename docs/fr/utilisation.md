@@ -16,7 +16,7 @@ Ce plugin n'a pas de page d'administration et n'ajoute rien sur le blog. Il agit
 
 ## À quoi sert le plugin
 
-Quand vous donnez vous-même l'adresse d'un billet, Dotclear la garde telle quelle : accents, ponctuation, espaces. Ce n'est pas joli dans un navigateur.
+Que l'adresse d'un billet soit tirée de son titre ou saisie par vous, Dotclear y garde les accents et une bonne partie de la ponctuation. Ce n'est pas joli dans un navigateur.
 
 _Clean URLs_ nettoie cette adresse à chaque enregistrement du billet, à la création comme à la modification : plus d'accents, plus de ponctuation.
 
@@ -34,7 +34,7 @@ L'adresse est nettoyée à l'enregistrement :
 
 ![Adresse nettoyée après l'enregistrement](img/url-nettoyee.png)
 
-Si vous laissez le champ vide, Dotclear fabrique déjà une adresse propre à partir du titre. Le plugin ne change rien dans ce cas.
+Si vous laissez le champ vide, Dotclear fabrique l'adresse à partir du titre, et le plugin la nettoie de la même façon. Par exemple, le titre `Été à Noël : ça, c'est bien !` donne `2026/12/23/Ete-a-Noel-ca-c-est-bien`.
 
 ## Ce qui est nettoyé
 
