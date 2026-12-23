@@ -17,7 +17,7 @@ A [user guide in French](https://github.com/JcDenis/cleanURLs/blob/master/docs/f
 ## REQUIREMENTS
 
 * Dotclear 2.39
-* PHP 8.1+
+* PHP 8.2+
 
 ## USAGE
 
